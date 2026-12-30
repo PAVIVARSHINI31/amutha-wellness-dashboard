@@ -1,8 +1,10 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Routes, Route } from 'react-router-dom';
 import PublicPage from './pages/PublicPage';
 import DayDetail from './pages/DayDetail';
 import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/AdminDashboard';
+
+const Router = import.meta.env.VITE_STATIC === 'true' ? HashRouter : BrowserRouter;
 
 function App() {
   return (

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import axios from 'axios';
+import { fetchDayContent } from '../api';
 import { Copy, ArrowLeft } from 'lucide-react';
 
 export default function DayDetail() {
@@ -15,8 +15,7 @@ export default function DayDetail() {
 
   const fetchContent = async () => {
     try {
-      const response = await axios.get(`/api/content/${dayNumber}`);
-      setContent(response.data);
+      setContent(await fetchDayContent(dayNumber));
       setLoading(false);
     } catch (error) {
       console.error('Error fetching content:', error);

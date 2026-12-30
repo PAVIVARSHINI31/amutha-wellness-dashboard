@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
+import { fetchAllContent, staticMode } from '../api';
 
 export default function PublicPage() {
   const [content, setContent] = useState([]);
@@ -12,8 +12,7 @@ export default function PublicPage() {
 
   const fetchContent = async () => {
     try {
-      const response = await axios.get('/api/content');
-      setContent(response.data);
+      setContent(await fetchAllContent());
       setLoading(false);
     } catch (error) {
       console.error('Error fetching content:', error);
@@ -43,12 +42,14 @@ export default function PublicPage() {
                 AMUTHA WELLNESS SANCTUARY
               </h1>
             </div>
-            <Link
-              to="/admin"
-              className="text-wellness-purple hover:text-wellness-gold transition-colors font-medium text-base"
-            >
-              Admin Login
-            </Link>
+            {!staticMode && (
+              <Link
+                to="/admin"
+                className="text-wellness-purple hover:text-wellness-gold transition-colors font-medium text-base"
+              >
+                Admin Login
+              </Link>
+            )}
           </div>
           <h2 className="font-serif text-2xl md:text-3xl text-wellness-gold text-center mb-4">
             January 2027 – Monthly Content Calendar
