@@ -197,6 +197,14 @@ app.put('/api/admin/content/:day', authenticateToken, (req, res) => {
   res.json({ message: 'Content updated successfully' });
 });
 
+const clientDist = path.join(__dirname, '..', 'client', 'dist');
+if (fs.existsSync(clientDist)) {
+  app.use(express.static(clientDist));
+  app.get(/^(?!\/api).*/, (req, res) => {
+    res.sendFile(path.join(clientDist, 'index.html'));
+  });
+}
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
